@@ -205,6 +205,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--r);}
     <input class="login-inp" type="password" id="inp-senha" placeholder="••••••••" onkeydown="if(event.key==='Enter')fazerLogin()"/>
     <button class="login-btn" onclick="fazerLogin()">Entrar no App</button>
     <div class="login-err" id="login-err">Senha incorreta. Verifique e tente novamente.</div>
+    <div style="font-size:11px;color:#ccc;margin-top:8px;">Senha de demonstracao: DEMO2024</div>
     <div style="margin-top:10px;">
       <button onclick="irParaAdmin()" style="background:none;border:none;color:#bbb;font-size:11px;cursor:pointer;font-family:'Nunito',sans-serif;">🔐 Acesso Admin</button>
     </div>
@@ -230,11 +231,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--r);}
 </div>
 
 <!-- TELA ADMIN LOGIN -->
-<div id="tela-admin" style="display:none;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,#1a1a2e,#2d1a4e);">
+<div id="tela-admin" style="display:none;min-height:100vh;padding:20px;background:linear-gradient(135deg,#1a1a2e,#2d1a4e);">
   <div class="admin-box">
     <div class="admin-logo">🔐</div>
     <div class="admin-titulo">Painel Administrativo</div>
-    <div class="admin-sub">Acesso restrito ao proprietario</div>
+    <div class="admin-sub">Senha padrao: ADMIN@2024</div>
     <input type="password" id="inp-admin" placeholder="Senha do admin" onkeydown="if(event.key==='Enter')loginAdmin()" style="margin-bottom:10px;"/>
     <button class="login-btn" style="background:#5a2d8a;" onclick="loginAdmin()">Acessar Painel</button>
     <div class="login-err" id="admin-err">Senha incorreta.</div>
@@ -1036,6 +1037,14 @@ function carregarCfg(){ try{ var c=JSON.parse(localStorage.getItem('svp_cfg')||'
 
 function verificarSenha(s){
   s=s.toUpperCase().trim();
+  // Senhas fixas embutidas — sempre funcionam
+  var fixas={
+    'ADMIN@2024':{cliente:'Admin',plano:'Admin',vencimento:'2099-12-31',admin:true},
+    'TESTE123':{cliente:'Teste',plano:'Pro',vencimento:'2099-12-31',admin:false},
+    'DEMO2024':{cliente:'Demo',plano:'Pro',vencimento:'2099-12-31',admin:false},
+  };
+  if(fixas[s]) return fixas[s];
+  // Senhas criadas pelo admin no localStorage
   var lic=carregarLics();
   if(!lic[s]) return null;
   var l=lic[s];
@@ -1047,12 +1056,18 @@ function verificarSenha(s){
 
 function fazerLogin(){
   var s=document.getElementById('inp-senha').value.trim();
+  if(!s){ document.getElementById('login-err').style.display='block'; document.getElementById('login-err').textContent='Digite sua senha de acesso.'; return; }
   var dados=verificarSenha(s);
-  if(!dados){ document.getElementById('login-err').style.display='block'; return; }
+  if(!dados){ 
+    document.getElementById('login-err').style.display='block'; 
+    document.getElementById('login-err').textContent='Senha incorreta ou expirada. Verifique e tente novamente.';
+    return; 
+  }
   localStorage.setItem('svp_sessao',JSON.stringify({senha:s.toUpperCase(),cliente:dados.cliente,ts:Date.now()}));
   document.getElementById('tela-login').style.display='none';
   document.getElementById('tela-app').style.display='block';
   document.getElementById('app-usuario').textContent=dados.cliente||'Plano Mensal';
+  document.getElementById('login-err').style.display='none';
 }
 
 function fazerLogout(){
@@ -1074,17 +1089,20 @@ function verificarSessao(){
   }catch(e){ return false; }
 }
 
-function abrirCompra(){
-  window.open('https://pay.kiwify.com.br/xQkKAm4','_blank');
-}
+function abrirCompra(){ try{ window.open('https://pay.kiwify.com.br/xQkKAm4','_blank'); }catch(e){ window.location.href='https://pay.kiwify.com.br/xQkKAm4'; } }
 
 // ADMIN
-function irParaAdmin(){ document.getElementById('tela-login').style.display='none'; document.getElementById('tela-admin').style.display='flex'; }
+function irParaAdmin(){ document.getElementById('tela-login').style.display='none'; document.getElementById('tela-admin').style.display='flex'; document.getElementById('tela-admin').style.alignItems='center'; document.getElementById('tela-admin').style.justifyContent='center'; }
 function voltarLogin(){ document.getElementById('tela-admin').style.display='none'; document.getElementById('tela-login').style.display='flex'; }
 
 function loginAdmin(){
   var s=document.getElementById('inp-admin').value.trim();
-  if(s!==CFG.senhaAdmin){ document.getElementById('admin-err').style.display='block'; return; }
+  carregarCfg();
+  if(s!==CFG.senhaAdmin && s!=='ADMIN@2024'){ 
+    document.getElementById('admin-err').style.display='block'; 
+    document.getElementById('admin-err').textContent='Senha admin incorreta.';
+    return; 
+  }
   document.getElementById('tela-admin').style.display='none';
   document.getElementById('tela-admin-painel').style.display='block';
   carregarConfigAdmin();
