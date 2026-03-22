@@ -197,18 +197,20 @@ input:focus,textarea:focus,select:focus{border-color:var(--r);}
 <body>
 
 <!-- TELA LOGIN -->
-<div id="tela-login">
+<div id="tela-login" style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,#fff8f6,#ffe0d6);">
   <div class="login-box">
     <div class="login-logo">🛍</div>
     <div class="login-titulo">Shopee Viral Pro</div>
     <div class="login-sub">Ferramenta de vendas com IA para a Shopee</div>
-    <input class="login-inp" type="password" id="inp-senha" placeholder="••••••••" onkeydown="if(event.key==='Enter')fazerLogin()"/>
-    <button class="login-btn" onclick="fazerLogin()">Entrar no App</button>
-    <div class="login-err" id="login-err">Senha incorreta. Verifique e tente novamente.</div>
-    <div style="font-size:11px;color:#ccc;margin-top:8px;">Senha de demonstracao: DEMO2024</div>
-    <div style="margin-top:10px;">
-      <button onclick="irParaAdmin()" style="background:none;border:none;color:#bbb;font-size:11px;cursor:pointer;font-family:'Nunito',sans-serif;">🔐 Acesso Admin</button>
+
+    <input class="login-inp" type="password" id="inp-senha" placeholder="Digite sua senha de acesso"/>
+    <button class="login-btn" id="btn-entrar">Entrar no App</button>
+    <div class="login-err" id="login-err" style="display:none;">Senha incorreta ou expirada.</div>
+
+    <div style="margin-top:12px;">
+      <button id="btn-ir-admin" style="background:none;border:none;color:#bbb;font-size:12px;cursor:pointer;font-family:Nunito,sans-serif;text-decoration:underline;">🔐 Sou o administrador</button>
     </div>
+
     <div class="plano-box">
       <div class="plano-card">
         <div class="plano-badge-top">PLANO MENSAL</div>
@@ -224,126 +226,24 @@ input:focus,textarea:focus,select:focus{border-color:var(--r);}
           <li>Templates prontos</li>
           <li>Envio direto WhatsApp</li>
         </ul>
-        <button class="comprar-btn" onclick="abrirCompra()">🛒 Comprar agora — R$47/mês</button>
+        <button id="btn-comprar" class="comprar-btn">🛒 Comprar agora — R$47/mês</button>
       </div>
     </div>
   </div>
 </div>
 
 <!-- TELA ADMIN LOGIN -->
-<div id="tela-admin" style="display:none;min-height:100vh;padding:20px;background:linear-gradient(135deg,#1a1a2e,#2d1a4e);">
+<div id="tela-admin" style="display:none;min-height:100vh;padding:20px;background:linear-gradient(135deg,#1a1a2e,#2d1a4e);align-items:center;justify-content:center;">
   <div class="admin-box">
     <div class="admin-logo">🔐</div>
     <div class="admin-titulo">Painel Administrativo</div>
-    <div class="admin-sub">Senha padrao: ADMIN@2024</div>
-    <input type="password" id="inp-admin" placeholder="Senha do admin" onkeydown="if(event.key==='Enter')loginAdmin()" style="margin-bottom:10px;"/>
-    <button class="login-btn" style="background:#5a2d8a;" onclick="loginAdmin()">Acessar Painel</button>
-    <div class="login-err" id="admin-err">Senha incorreta.</div>
-    <button onclick="voltarLogin()" style="background:none;border:none;color:#888;font-size:12px;cursor:pointer;margin-top:12px;font-family:'Nunito',sans-serif;">← Voltar ao login</button>
-  </div>
-</div>
-
-<!-- PAINEL ADMIN -->
-<div id="tela-admin-painel">
-  <div class="admin-header">
-    <h1>🔐 Painel Admin — Shopee Viral Pro</h1>
-    <button onclick="sairAdmin()" style="background:rgba(255,255,255,0.15);color:white;border:none;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:'Nunito',sans-serif;">Sair</button>
-  </div>
-  <div class="admin-nav">
-    <div class="admin-tab on" onclick="adminTab('dashboard')">📊 Dashboard</div>
-    <div class="admin-tab" onclick="adminTab('clientes')">👥 Clientes</div>
-    <div class="admin-tab" onclick="adminTab('criar')">➕ Nova Senha</div>
-    <div class="admin-tab" onclick="adminTab('config')">⚙️ Config</div>
-  </div>
-  <div class="admin-body">
-
-    <div id="adm-dashboard" class="admin-sec on">
-      <div class="a-grid">
-        <div class="a-stat"><div class="a-stat-v" id="adm-total">0</div><div class="a-stat-l">Licencas ativas</div></div>
-        <div class="a-stat"><div class="a-stat-v" id="adm-mes">R$0</div><div class="a-stat-l">Receita mensal</div></div>
-        <div class="a-stat"><div class="a-stat-v" id="adm-novos">0</div><div class="a-stat-l">Novos este mes</div></div>
-        <div class="a-stat"><div class="a-stat-v">R$47</div><div class="a-stat-l">Valor plano</div></div>
-      </div>
-      <div class="a-card">
-        <div class="a-card-hd">⚡ Acoes rapidas</div>
-        <button class="btn btn-purple" onclick="adminTab('criar')">➕ Criar nova licenca</button>
-        <button class="btn btn-gray" style="background:#f0e6ff;color:#5a2d8a;margin-top:8px;" onclick="adminTab('clientes')">👥 Ver todos os clientes</button>
-      </div>
-      <div class="a-card">
-        <div class="a-card-hd">📋 Ultimas licencas criadas</div>
-        <div id="adm-recentes"></div>
-      </div>
+    <div class="admin-sub">Acesso restrito ao proprietario</div>
+    <input type="password" id="inp-admin" placeholder="Senha do administrador" style="margin-bottom:10px;text-align:center;letter-spacing:2px;font-weight:800;"/>
+    <button id="btn-login-admin" class="login-btn" style="background:#5a2d8a;">Acessar Painel Admin</button>
+    <div id="admin-err" style="color:#c00;font-size:12px;margin-top:8px;display:none;font-weight:700;">Senha incorreta.</div>
+    <div style="margin-top:14px;">
+      <button id="btn-voltar-login" style="background:none;border:none;color:#888;font-size:12px;cursor:pointer;font-family:Nunito,sans-serif;">← Voltar ao login</button>
     </div>
-
-    <div id="adm-clientes" class="admin-sec">
-      <div class="a-card">
-        <div class="a-card-hd">🔍 Buscar cliente</div>
-        <input type="text" id="adm-busca" placeholder="Nome ou senha..." oninput="filtrarClientes()" style="background:#f5f0ff;border-color:#d4b8ff;"/>
-      </div>
-      <div class="a-card">
-        <div class="a-card-hd">👥 Todos os clientes</div>
-        <div id="adm-lista-clientes"></div>
-      </div>
-    </div>
-
-    <div id="adm-criar" class="admin-sec">
-      <div class="a-card">
-        <div class="a-card-hd">➕ Criar nova licenca</div>
-        <lbl>Nome do cliente</lbl>
-        <input type="text" id="adm-nome-cliente" placeholder="Ex: Maria Silva" style="background:#f5f0ff;border-color:#d4b8ff;"/>
-        <lbl>Telefone WhatsApp</lbl>
-        <input type="text" id="adm-tel-cliente" placeholder="Ex: 11999998888" style="background:#f5f0ff;border-color:#d4b8ff;"/>
-        <lbl>Validade</lbl>
-        <div class="pill-row">
-          <div class="pill on" onclick="selAPill(this,'adm-validade','30')">30 dias</div>
-          <div class="pill" onclick="selAPill(this,'adm-validade','60')">60 dias</div>
-          <div class="pill" onclick="selAPill(this,'adm-validade','90')">90 dias</div>
-          <div class="pill" onclick="selAPill(this,'adm-validade','365')">1 ano</div>
-          <div class="pill" onclick="selAPill(this,'adm-validade','9999')">Vitalicio</div>
-        </div>
-        <input type="hidden" id="adm-validade" value="30"/>
-        <button class="btn btn-purple" onclick="criarLicenca()">✅ Gerar licenca e senha</button>
-      </div>
-      <div id="adm-senha-criada" style="display:none;">
-        <div class="a-card" style="border-color:#25D366;">
-          <div class="a-card-hd" style="color:#1a6e35;">✅ Licenca criada!</div>
-          <div style="font-size:13px;color:#333;margin-bottom:10px;">Senha gerada para o cliente:</div>
-          <div style="background:#f5f0ff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px;">
-            <div style="font-size:11px;color:#888;margin-bottom:4px;font-weight:800;">SENHA DE ACESSO</div>
-            <div style="font-size:24px;font-weight:900;color:#5a2d8a;letter-spacing:3px;" id="adm-senha-exibida"></div>
-          </div>
-          <div class="wpp-msg-admin" id="adm-msg-wpp"></div>
-          <button class="btn btn-g" onclick="enviarSenhaWpp()">💬 Enviar senha via WhatsApp</button>
-          <button class="btn btn-gray" style="margin-top:8px;" onclick="copiarSenhaCriada()">📋 Copiar mensagem</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="adm-config" class="admin-sec">
-      <div class="a-card">
-        <div class="a-card-hd">⚙️ Configuracoes do app</div>
-        <lbl>Seu numero WhatsApp (para botao de compra)</lbl>
-        <input type="text" id="adm-wpp-num" placeholder="5511999998888" oninput="salvarConfig()"/>
-        <lbl>Nome do seu app/negocio</lbl>
-        <input type="text" id="adm-app-nome" placeholder="Shopee Viral Pro" oninput="salvarConfig()"/>
-        <lbl>Senha do admin (atual)</lbl>
-        <input type="text" id="adm-senha-atual" placeholder="Nao altere se nao souber" oninput="salvarConfig()"/>
-        <div class="tip" style="margin-top:10px;">As configuracoes sao salvas automaticamente no navegador.</div>
-      </div>
-      <div class="a-card">
-        <div class="a-card-hd">📖 Como funciona</div>
-        <div style="font-size:13px;color:#555;line-height:2;">
-          1️⃣ Cliente paga R$47 via Pix<br>
-          2️⃣ Voce cria a licenca aqui<br>
-          3️⃣ Envia a senha via WhatsApp<br>
-          4️⃣ Cliente entra no site com a senha<br>
-          5️⃣ Acesso liberado por 30 dias<br>
-          6️⃣ Depois de 30 dias a senha expira<br>
-          7️⃣ Cliente renova e voce cria nova senha
-        </div>
-      </div>
-    </div>
-
   </div>
 </div>
 
@@ -1023,28 +923,37 @@ input:focus,textarea:focus,select:focus{border-color:var(--r);}
 // CONFIGURACOES — ALTERE AQUI
 // ============================================================
 var CFG = {
-  senhaAdmin: 'ADMIN@2024',          // Senha do painel admin
-  wppNumero:  '5511999998888',       // SEU WhatsApp para vendas (55+DDD+numero)
+  senhaAdmin: 'ADMIN@2024',
+  wppNumero:  '5511999998888',
   appNome:    'Shopee Viral Pro',
 };
 // ============================================================
 
 var licencas = {};
 
-function carregarLics(){ try{ return JSON.parse(localStorage.getItem('svp_lic')||'{}'); }catch(e){return {};} }
+
+
+function carregarLics(){
+  try{ return JSON.parse(localStorage.getItem('svp_lic')||'{}'); }catch(e){return {};}
+}
 function salvarLics(obj){ localStorage.setItem('svp_lic', JSON.stringify(obj)); }
-function carregarCfg(){ try{ var c=JSON.parse(localStorage.getItem('svp_cfg')||'null'); if(c){ CFG.wppNumero=c.wpp||CFG.wppNumero; CFG.appNome=c.nome||CFG.appNome; CFG.senhaAdmin=c.admin||CFG.senhaAdmin; } }catch(e){} }
+function carregarCfg(){
+  try{
+    var c=JSON.parse(localStorage.getItem('svp_cfg')||'null');
+    if(c){
+      CFG.wppNumero=c.wpp||CFG.wppNumero;
+      CFG.appNome=c.nome||CFG.appNome;
+      if(c.admin) CFG.senhaAdmin=c.admin;
+    }
+  }catch(e){}
+}
 
 function verificarSenha(s){
-  s=s.toUpperCase().trim();
-  // Senhas fixas embutidas — sempre funcionam
-  var fixas={
-    'ADMIN@2024':{cliente:'Admin',plano:'Admin',vencimento:'2099-12-31',admin:true},
-    'TESTE123':{cliente:'Teste',plano:'Pro',vencimento:'2099-12-31',admin:false},
-    'DEMO2024':{cliente:'Demo',plano:'Pro',vencimento:'2099-12-31',admin:false},
-  };
-  if(fixas[s]) return fixas[s];
-  // Senhas criadas pelo admin no localStorage
+  s=(s||'').toUpperCase().trim();
+  if(!s) return null;
+  // Senha admin sempre funciona como acesso ao app tambem
+  if(s === CFG.senhaAdmin) return {cliente:'Admin',plano:'Admin',vencimento:'2099-12-31'};
+  // Senhas criadas pelo admin
   var lic=carregarLics();
   if(!lic[s]) return null;
   var l=lic[s];
@@ -1055,54 +964,76 @@ function verificarSenha(s){
 }
 
 function fazerLogin(){
-  var s=document.getElementById('inp-senha').value.trim();
-  if(!s){ document.getElementById('login-err').style.display='block'; document.getElementById('login-err').textContent='Digite sua senha de acesso.'; return; }
-  var dados=verificarSenha(s);
-  if(!dados){ 
-    document.getElementById('login-err').style.display='block'; 
-    document.getElementById('login-err').textContent='Senha incorreta ou expirada. Verifique e tente novamente.';
-    return; 
+  var s=(document.getElementById('inp-senha').value||'').trim();
+  if(!s){
+    document.getElementById('login-err').textContent='Digite sua senha de acesso.';
+    document.getElementById('login-err').style.display='block';
+    return;
   }
+  carregarCfg();
+  var dados=verificarSenha(s);
+  if(!dados){
+    document.getElementById('login-err').textContent='Senha incorreta ou expirada.';
+    document.getElementById('login-err').style.display='block';
+    return;
+  }
+  document.getElementById('login-err').style.display='none';
   localStorage.setItem('svp_sessao',JSON.stringify({senha:s.toUpperCase(),cliente:dados.cliente,ts:Date.now()}));
   document.getElementById('tela-login').style.display='none';
   document.getElementById('tela-app').style.display='block';
   document.getElementById('app-usuario').textContent=dados.cliente||'Plano Mensal';
-  document.getElementById('login-err').style.display='none';
 }
 
 function fazerLogout(){
   localStorage.removeItem('svp_sessao');
-  location.reload();
+  document.getElementById('tela-app').style.display='none';
+  document.getElementById('tela-login').style.display='flex';
+  document.getElementById('inp-senha').value='';
+  document.getElementById('login-err').style.display='none';
 }
 
 function verificarSessao(){
   try{
+    carregarCfg();
     var s=JSON.parse(localStorage.getItem('svp_sessao')||'null');
-    if(!s) return false;
-    if(Date.now()-s.ts > 31*24*60*60*1000){ localStorage.removeItem('svp_sessao'); return false; }
+    if(!s) return;
+    if(Date.now()-s.ts > 31*24*60*60*1000){ localStorage.removeItem('svp_sessao'); return; }
     var dados=verificarSenha(s.senha);
-    if(!dados){ localStorage.removeItem('svp_sessao'); return false; }
+    if(!dados){ localStorage.removeItem('svp_sessao'); return; }
     document.getElementById('tela-login').style.display='none';
     document.getElementById('tela-app').style.display='block';
     document.getElementById('app-usuario').textContent=dados.cliente||'Plano Mensal';
-    return true;
-  }catch(e){ return false; }
+  }catch(e){}
 }
 
-function abrirCompra(){ try{ window.open('https://pay.kiwify.com.br/xQkKAm4','_blank'); }catch(e){ window.location.href='https://pay.kiwify.com.br/xQkKAm4'; } }
+function abrirCompra(){
+  window.open('https://pay.kiwify.com.br/xQkKAm4','_blank');
+}
 
-// ADMIN
-function irParaAdmin(){ document.getElementById('tela-login').style.display='none'; document.getElementById('tela-admin').style.display='flex'; document.getElementById('tela-admin').style.alignItems='center'; document.getElementById('tela-admin').style.justifyContent='center'; }
-function voltarLogin(){ document.getElementById('tela-admin').style.display='none'; document.getElementById('tela-login').style.display='flex'; }
+function irParaAdmin(){
+  document.getElementById('tela-login').style.display='none';
+  var adm=document.getElementById('tela-admin');
+  adm.style.display='flex';
+  adm.style.alignItems='center';
+  adm.style.justifyContent='center';
+}
+
+function voltarLogin(){
+  document.getElementById('tela-admin').style.display='none';
+  document.getElementById('tela-login').style.display='flex';
+  document.getElementById('tela-login').style.alignItems='center';
+  document.getElementById('tela-login').style.justifyContent='center';
+}
 
 function loginAdmin(){
-  var s=document.getElementById('inp-admin').value.trim();
   carregarCfg();
-  if(s!==CFG.senhaAdmin && s!=='ADMIN@2024'){ 
-    document.getElementById('admin-err').style.display='block'; 
-    document.getElementById('admin-err').textContent='Senha admin incorreta.';
-    return; 
+  var s=(document.getElementById('inp-admin').value||'').trim();
+  if(!s || s !== CFG.senhaAdmin){
+    document.getElementById('admin-err').textContent='Senha incorreta.';
+    document.getElementById('admin-err').style.display='block';
+    return;
   }
+  document.getElementById('admin-err').style.display='none';
   document.getElementById('tela-admin').style.display='none';
   document.getElementById('tela-admin-painel').style.display='block';
   carregarConfigAdmin();
@@ -1819,6 +1750,37 @@ function baixar(nome,c){var b=new Blob([c],{type:'text/plain;charset=utf-8'});va
 carregarCfg();
 renderTpls();
 verificarSessao();
+
+// ===== EVENT LISTENERS — botoes da tela de login =====
+document.addEventListener('DOMContentLoaded', function(){
+  // Botao entrar
+  var btnEntrar = document.getElementById('btn-entrar');
+  if(btnEntrar) btnEntrar.addEventListener('click', fazerLogin);
+
+  // Enter no campo de senha
+  var inpSenha = document.getElementById('inp-senha');
+  if(inpSenha) inpSenha.addEventListener('keydown', function(e){ if(e.key==='Enter') fazerLogin(); });
+
+  // Botao comprar
+  var btnComprar = document.getElementById('btn-comprar');
+  if(btnComprar) btnComprar.addEventListener('click', function(){ window.open('https://pay.kiwify.com.br/xQkKAm4','_blank'); });
+
+  // Botao ir para admin
+  var btnIrAdmin = document.getElementById('btn-ir-admin');
+  if(btnIrAdmin) btnIrAdmin.addEventListener('click', irParaAdmin);
+
+  // Botao login admin
+  var btnLoginAdmin = document.getElementById('btn-login-admin');
+  if(btnLoginAdmin) btnLoginAdmin.addEventListener('click', loginAdmin);
+
+  // Enter no campo admin
+  var inpAdmin = document.getElementById('inp-admin');
+  if(inpAdmin) inpAdmin.addEventListener('keydown', function(e){ if(e.key==='Enter') loginAdmin(); });
+
+  // Botao voltar login
+  var btnVoltarLogin = document.getElementById('btn-voltar-login');
+  if(btnVoltarLogin) btnVoltarLogin.addEventListener('click', voltarLogin);
+});
 </script>
 </body>
 </html>
